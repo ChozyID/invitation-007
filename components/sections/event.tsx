@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Clock, Calendar } from "lucide-react";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 import { fadeUp } from "@/lib/motion";
 
 interface EventCardProps {
@@ -73,7 +73,7 @@ function EventCard({
         className="inline-flex items-center justify-center gap-2 mt-2 py-3 border-[0.5px] border-midnight-accent/40 text-midnight-accent font-manrope text-[0.65rem] tracking-[0.25em] uppercase transition-all duration-300 hover:bg-midnight-accent/10 hover:border-midnight-accent/70"
       >
         <MapPin size={12} />
-        {siteConfig.content.event.seeLocation}
+        {wedding.content.event.seeLocation}
       </a>
     </motion.div>
   );
@@ -84,18 +84,18 @@ export default function EventDetails() {
     <section className="py-28 px-8 max-w-225 mx-auto border-b border-midnight-accent/12 bg-midnight-background">
       <motion.div {...fadeUp(0)} className="text-center mb-20">
         <p className="font-manrope text-[0.65rem] tracking-[0.4em] text-midnight-muted uppercase mb-4">
-          {siteConfig.content.event.subtitle}
+          {wedding.content.event.subtitle}
         </p>
         <h2 className="font-cinzel text-[clamp(1.6rem,4vw,2.4rem)] text-midnight-primary tracking-widest">
-          {siteConfig.content.event.title}
+          {wedding.content.event.title}
         </h2>
       </motion.div>
 
       <div className="flex gap-8 justify-center flex-wrap">
-        {siteConfig.event.ceremonies.map((ceremony, index) => (
+        {wedding.events.map((ceremony, index) => (
           <EventCard
-            key={ceremony.type}
-            type={ceremony.type}
+            key={ceremony.id}
+            type={ceremony.title}
             date={ceremony.date}
             time={ceremony.time}
             venue={ceremony.venue}

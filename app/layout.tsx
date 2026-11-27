@@ -3,7 +3,10 @@ import { Cinzel, Manrope } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "sonner";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
+
+// Domain produksi diatur lewat env (lihat .env.example)
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 const cinzel = Cinzel({
   subsets: ["latin"],
@@ -20,11 +23,13 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.meta.title,
-  description: siteConfig.meta.description,
+  title: wedding.meta.title,
+  description: wedding.meta.description,
+  metadataBase: new URL(siteUrl),
+  icons: { icon: "/chozy.svg" },
   openGraph: {
-    title: siteConfig.meta.title,
-    description: siteConfig.meta.ogDescription,
+    title: wedding.meta.title,
+    description: wedding.meta.description,
     type: "website",
   },
 };
@@ -35,7 +40,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="id" className="h-full" suppressHydrationWarning>
       <body
         className={cn(
           "min-h-full flex flex-col antialiased bg-midnight-background selection:bg-midnight-accent/30 selection:text-midnight-primary",

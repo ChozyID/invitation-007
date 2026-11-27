@@ -1,5 +1,3 @@
-import { TargetAndTransition, VariantLabels } from "framer-motion";
-
 export const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 40 },
   whileInView: { opacity: 1, y: 0 },

@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding Invitation Template 007
 
-## Getting Started
+Template undangan pernikahan digital Chozy ID. Gunakan **Use this template** di GitHub untuk membuat repo klien.
 
-First, run the development server:
+| | |
+|---|---|
+| Stack | Next.js (TypeScript, static export) |
+| RSVP / ucapan | Tanpa RSVP / ucapan |
+| Galeri | Ya (dengan lightbox) |
+| Musik latar | Tidak |
+
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # hasil statis di ./out
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mengganti data klien
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua teks & data undangan (nama, orang tua, tanggal, acara, lokasi, rekening, galeri, dll.) ada di **satu file**: `data/wedding.ts`. Komponen tidak perlu diubah.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Data mockup sama di semua template (Pria & Wanita, Sabtu 12 Juni 2027, Masjid Agung Jawa Tengah, Semarang), jadi isi file ini bisa disalin antar template.
 
-## Learn More
+## Aset
 
-To learn more about Next.js, take a look at the following resources:
+Semua aset ada di `public/` dan dirujuk dari file data:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+public/
+├── chozy.svg            # favicon
+├── images/gallery/      # gallery-1.webp ... gallery-6.webp
+└── images/...           # aset dekorasi khusus template ini
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Kompres aset sebelum di-commit:
 
-## Deploy on Vercel
+```bash
+# foto → webp, lebar maks 800px
+cwebp -q 80 -resize 800 0 foto.jpg -o public/images/gallery/gallery-1.webp
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Salin `.env.example` menjadi `.env.local` lalu isi nilainya. Di Vercel, isi di **Settings → Environment Variables**.
+
+`NEXT_PUBLIC_SITE_URL` dipakai untuk metadata Open Graph (preview link di WhatsApp, dll).
+
+## Deploy
+
+1. Buat repo klien dari template ini.
+2. Ubah `data/wedding.ts` dan ganti aset di `public/`.
+3. Isi environment variables (lihat di atas).
+4. Deploy ke Vercel. Hasil build berupa situs statis (`out/`).
+

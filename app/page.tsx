@@ -10,7 +10,7 @@ import EventDetails from "@/components/sections/event";
 import Gallery from "@/components/sections/gallery";
 import WeddingGift from "@/components/sections/gift";
 import Footer from "@/components/sections/footer";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 
 export default function Home() {
   const [isOpened, setIsOpened] = useState(false);
@@ -43,13 +43,13 @@ export default function Home() {
       </AnimatePresence>
 
       <Hero />
-      <SectionDivider label={siteConfig.content.sectionLabels.couple} />
+      <SectionDivider label={wedding.content.sectionLabels.couple} />
       <CoupleProfile />
-      <SectionDivider label={siteConfig.content.sectionLabels.event} />
+      <SectionDivider label={wedding.content.sectionLabels.event} />
       <EventDetails />
-      <SectionDivider label={siteConfig.content.sectionLabels.gallery} />
+      <SectionDivider label={wedding.content.sectionLabels.gallery} />
       <Gallery />
-      <SectionDivider label={siteConfig.content.sectionLabels.gift} />
+      <SectionDivider label={wedding.content.sectionLabels.gift} />
       <WeddingGift />
       <SectionDivider />
       <Footer />

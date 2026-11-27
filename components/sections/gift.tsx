@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Copy, Check, Gift } from "lucide-react";
 import { toast } from "sonner";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 import { fadeUp } from "@/lib/motion";
 
 interface BankCardProps {
@@ -80,23 +80,23 @@ export default function WeddingGift() {
       <motion.div {...fadeUp(0)} className="text-center mb-6">
         <Gift size={20} className="mx-auto mb-4 text-midnight-accent" />
         <p className="font-manrope text-[0.65rem] tracking-[0.4em] text-midnight-muted uppercase mb-4">
-          {siteConfig.content.gift.subtitle}
+          {wedding.content.gift.subtitle}
         </p>
         <h2 className="font-cinzel text-[clamp(1.6rem,4vw,2.4rem)] text-midnight-primary tracking-widest mb-4">
-          {siteConfig.content.gift.title}
+          {wedding.content.gift.title}
         </h2>
         <p className="font-manrope text-sm text-midnight-muted/60 max-w-100 mx-auto mb-16 leading-relaxed">
-          {siteConfig.content.gift.description}
+          {wedding.content.gift.description}
         </p>
       </motion.div>
 
       <div className="flex gap-6 justify-center flex-wrap">
-        {siteConfig.gift.accounts.map((account, index) => (
+        {wedding.gift.banks.map((account, index) => (
           <BankCard
             key={account.accountNumber}
             bank={account.bank}
             accountNumber={account.accountNumber}
-            accountHolder={account.accountHolder}
+            accountHolder={account.accountName}
             delay={0.1 + index * 0.15}
           />
         ))}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 import { fadeUpCustom } from "@/lib/motion";
 
 const fadeUp = (delay = 0) => fadeUpCustom(delay, 40, "0px", 1.1);
@@ -24,7 +24,7 @@ export default function Hero() {
           <div className="absolute inset-4 border border-midnight-accent/25 rotate-45" />
           {/* Initials */}
           <span className="font-cinzel text-[1.8rem] text-midnight-accent z-10 tracking-wider">
-            {siteConfig.couple.initials}
+            {`${wedding.couple.groom.nickname.charAt(0)}&${wedding.couple.bride.nickname.charAt(0)}`}
           </span>
         </div>
       </motion.div>
@@ -34,7 +34,7 @@ export default function Hero() {
         {...fadeUp(0.25)}
         className="font-manrope text-[0.68rem] tracking-[0.35em] text-midnight-muted uppercase"
       >
-        {siteConfig.content.hero.label}
+        {wedding.content.hero.label}
       </motion.p>
 
       {/* Bride & Groom names */}
@@ -43,7 +43,7 @@ export default function Hero() {
           {...fadeUp(0.4)}
           className="font-cinzel text-[clamp(2.5rem,8vw,5rem)] text-midnight-primary tracking-wider leading-[1.15]"
         >
-          {siteConfig.couple.groom.name}
+          {wedding.couple.groom.nickname}
         </motion.h2>
 
         <motion.p
@@ -57,7 +57,7 @@ export default function Hero() {
           {...fadeUp(0.6)}
           className="font-cinzel text-[clamp(2.5rem,8vw,5rem)] text-midnight-primary tracking-wider leading-[1.15]"
         >
-          {siteConfig.couple.bride.name}
+          {wedding.couple.bride.nickname}
         </motion.h2>
       </div>
 
@@ -68,7 +68,7 @@ export default function Hero() {
       >
         <div className="w-10 h-[0.5px] bg-midnight-accent/50" />
         <p className="font-manrope text-[0.72rem] tracking-[0.25em] text-midnight-muted uppercase">
-          {siteConfig.event.displayDate}
+          {wedding.date.display}
         </p>
         <div className="w-10 h-[0.5px] bg-midnight-accent/50" />
       </motion.div>
@@ -78,7 +78,7 @@ export default function Hero() {
         {...fadeUp(0.9)}
         className="mt-8 font-manrope text-[0.75rem] text-midnight-muted tracking-widest italic"
       >
-        {siteConfig.event.location}
+        {wedding.location}
       </motion.p>
 
       {/* Animated scroll cue */}
@@ -95,7 +95,7 @@ export default function Hero() {
       >
         <div className="w-px h-9 bg-linear-to-b from-midnight-accent/50 to-transparent" />
         <span className="font-manrope text-[0.48rem] tracking-[0.35em] text-midnight-muted uppercase">
-          {siteConfig.content.hero.scrollHint}
+          {wedding.content.hero.scrollHint}
         </span>
       </motion.div>
     </section>

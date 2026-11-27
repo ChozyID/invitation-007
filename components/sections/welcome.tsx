@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 
 interface WelcomeProps {
   onOpen: () => void;
@@ -39,7 +39,7 @@ export default function WelcomeCover({ onOpen }: WelcomeProps) {
         transition={{ duration: 1, delay: 1.1 }}
         className="font-manrope text-[0.7rem] tracking-[0.35em] text-midnight-muted uppercase mb-4"
       >
-        {siteConfig.content.welcome.label}
+        {wedding.content.welcome.label}
       </motion.p>
 
       <motion.h1
@@ -48,8 +48,8 @@ export default function WelcomeCover({ onOpen }: WelcomeProps) {
         transition={{ duration: 1.2, delay: 1.2, ease: "easeOut" }}
         className="font-cinzel text-[clamp(2rem,6vw,3.5rem)] text-midnight-primary tracking-wider leading-none mb-12"
       >
-        {siteConfig.couple.groom.name} {siteConfig.couple.joinWord}{" "}
-        {siteConfig.couple.bride.name}
+        {wedding.couple.groom.nickname} {wedding.content.couple.joinWord}{" "}
+        {wedding.couple.bride.nickname}
       </motion.h1>
 
       {/* Open Invitation Button */}
@@ -65,7 +65,7 @@ export default function WelcomeCover({ onOpen }: WelcomeProps) {
                    cursor-pointer transition-all duration-300 shadow-[0_0_30px_rgba(var(--midnight-accent),0.08)]
                    hover:bg-midnight-accent/10 hover:shadow-[0_0_40px_rgba(var(--midnight-accent),0.2)]"
       >
-        {siteConfig.content.welcome.buttonText}
+        {wedding.content.welcome.buttonText}
       </motion.button>
 
       {/* Subtle scroll hint */}
@@ -75,7 +75,7 @@ export default function WelcomeCover({ onOpen }: WelcomeProps) {
         transition={{ duration: 1, delay: 2 }}
         className="absolute bottom-20 font-manrope text-[0.6rem] tracking-[0.25em] text-midnight-muted/70 uppercase"
       >
-        {siteConfig.content.welcome.scrollHint}
+        {wedding.content.welcome.scrollHint}
       </motion.p>
     </motion.div>
   );
