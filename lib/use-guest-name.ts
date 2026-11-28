@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { wedding } from "@/data/wedding";
 
+/** Parameter URL standar semua template Chozy: /?invite=Budi+Santoso */
 export const GUEST_PARAM = "invite";
 
 const noopSubscribe = () => () => {};
@@ -11,6 +12,10 @@ function readGuestName() {
   return name || wedding.guest.fallbackName;
 }
 
+/**
+ * Nama tamu dari URL; jika kosong memakai `wedding.guest.fallbackName`.
+ * Aman untuk static export (tidak ada hydration mismatch).
+ */
 export function useGuestName() {
   return useSyncExternalStore(
     noopSubscribe,

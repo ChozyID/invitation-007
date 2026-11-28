@@ -1,7 +1,9 @@
 interface ChozyCreditProps {
+  /** Warna teks mengikuti palet template, mis. "text-white/60" */
   className?: string;
 }
 
+/** Kredit pembuat undangan — seragam di semua template Chozy ID. */
 export function ChozyCredit({ className = "" }: ChozyCreditProps) {
   return (
     <div

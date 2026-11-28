@@ -8,7 +8,7 @@ export function Closing() {
   const { groom, bride } = wedding.couple;
 
   return (
-    <footer className="relative overflow-hidden border-t border-champagne/15 bg-midnight px-6 pt-24 pb-12 text-center">
+    <footer className="relative overflow-hidden border-t border-champagne/15 bg-midnight px-6 pt-24 pb-28 text-center">
       <WatchDialRing className="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 text-champagne/10" />
 
       <Reveal className="relative z-10 mx-auto max-w-xl">

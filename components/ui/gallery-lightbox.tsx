@@ -12,6 +12,7 @@ export interface GalleryImage {
 
 interface GalleryLightboxProps {
   images: readonly GalleryImage[];
+  /** Index of the open image, or `null` when the lightbox is closed. */
   index: number | null;
   onClose: () => void;
   onNavigate: (index: number) => void;
@@ -20,12 +21,16 @@ interface GalleryLightboxProps {
 const SWIPE_THRESHOLD = 60;
 const noopSubscribe = () => () => {};
 
+/**
+ * Fullscreen gallery lightbox: prev/next, keyboard (Esc, ←, →), swipe, counter.
+ */
 export function GalleryLightbox({
   images,
   index,
   onClose,
   onNavigate,
 }: GalleryLightboxProps) {
+  // Portal ke <body> agar `fixed` tidak terkurung parent yang punya transform/blur
   const isClient = useSyncExternalStore(
     noopSubscribe,
     () => true,
