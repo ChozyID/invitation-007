@@ -2,103 +2,85 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Copy, Check, Gift } from "lucide-react";
-import { toast } from "sonner";
-import { siteConfig } from "@/data/config";
-import { fadeUp } from "@/lib/motion";
+import { Check, Copy } from "lucide-react";
+import { wedding } from "@/data/wedding";
+import { formatAccountNumber } from "@/lib/format";
+import { DialHeading } from "@/components/horology";
 
-interface BankCardProps {
-  bank: string;
-  accountNumber: string;
-  accountHolder: string;
-  delay: number;
-}
+export function Gift() {
+  const [copied, setCopied] = useState<string | null>(null);
 
-function BankCard({
-  bank,
-  accountNumber,
-  accountHolder,
-  delay,
-}: BankCardProps) {
-  const [copied, setCopied] = useState(false);
-
-  const handleCopy = async () => {
+  const copy = async (accountNumber: string) => {
     try {
       await navigator.clipboard.writeText(accountNumber);
-      setCopied(true);
-      toast.success(`Nomor rekening ${bank} berhasil disalin.`);
-      setTimeout(() => setCopied(false), 2000);
+      setCopied(accountNumber);
+      setTimeout(() => setCopied(null), 2000);
     } catch {
-      toast.error("Gagal menyalin. Silakan salin secara manual.");
+      setCopied(null);
     }
   };
 
   return (
-    <motion.div
-      {...fadeUp(delay)}
-      className="border-[0.5px] border-midnight-accent/30 bg-midnight-surface p-8 max-w-96 w-full relative"
-    >
-      <div className="absolute top-0 left-6 right-6 h-px bg-linear-to-r from-transparent via-midnight-accent/50 to-transparent" />
+    <section id="gift" className="overflow-hidden bg-navy px-6 py-20 md:py-28">
+      <DialHeading
+        mark="TANDA KASIH"
+        title="Wedding Gift"
+        subtitle="Doa restu Anda adalah hadiah terindah. Namun jika ingin menyampaikan tanda kasih, dapat melalui rekening berikut."
+      />
 
-      <p className="font-manrope text-[0.6rem] tracking-[0.4em] text-midnight-accent uppercase mb-6">
-        {bank}
-      </p>
-
-      <p className="font-cinzel text-xl text-midnight-primary tracking-widest mb-2">
-        {accountNumber}
-      </p>
-
-      <p className="font-manrope text-[0.78rem] text-midnight-muted mb-7 tracking-wide">
-        a.n. {accountHolder}
-      </p>
-
-      <button
-        onClick={handleCopy}
-        className={`inline-flex items-center gap-2 px-6 py-3 border-[0.5px] border-midnight-accent/40 bg-transparent font-manrope text-[0.62rem] tracking-[0.25em] uppercase cursor-pointer transition-all duration-300 hover:bg-midnight-accent/8 ${
-          copied ? "text-green-400" : "text-midnight-accent"
-        }`}
-      >
-        {copied ? (
-          <>
-            <Check size={12} />
-            Tersalin
-          </>
-        ) : (
-          <>
-            <Copy size={12} />
-            Salin Nomor
-          </>
-        )}
-      </button>
-    </motion.div>
-  );
-}
-
-export default function WeddingGift() {
-  return (
-    <section className="py-28 px-8 max-w-225 mx-auto border-b border-midnight-accent/12 bg-midnight-background">
-      <motion.div {...fadeUp(0)} className="text-center mb-6">
-        <Gift size={20} className="mx-auto mb-4 text-midnight-accent" />
-        <p className="font-manrope text-[0.65rem] tracking-[0.4em] text-midnight-muted uppercase mb-4">
-          {siteConfig.content.gift.subtitle}
-        </p>
-        <h2 className="font-cinzel text-[clamp(1.6rem,4vw,2.4rem)] text-midnight-primary tracking-widest mb-4">
-          {siteConfig.content.gift.title}
-        </h2>
-        <p className="font-manrope text-sm text-midnight-muted/60 max-w-100 mx-auto mb-16 leading-relaxed">
-          {siteConfig.content.gift.description}
-        </p>
-      </motion.div>
-
-      <div className="flex gap-6 justify-center flex-wrap">
-        {siteConfig.gift.accounts.map((account, index) => (
-          <BankCard
+      <div className="mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-8 md:grid-cols-2">
+        {wedding.gift.banks.map((account, index) => (
+          <motion.div
             key={account.accountNumber}
-            bank={account.bank}
-            accountNumber={account.accountNumber}
-            accountHolder={account.accountHolder}
-            delay={0.1 + index * 0.15}
-          />
+            initial={{ opacity: 0, rotateX: -65 }}
+            whileInView={{ opacity: 1, rotateX: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{
+              type: "spring",
+              stiffness: 65,
+              damping: 13,
+              delay: index * 0.18,
+            }}
+            style={{ transformPerspective: 800, transformOrigin: "top" }}
+            className="dial-plate relative overflow-hidden p-7 text-center"
+          >
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-champagne/15"
+              animate={{ x: ["0%", "450%"] }}
+              transition={{
+                duration: 3.4,
+                repeat: Infinity,
+                repeatDelay: 4.5,
+                ease: "easeInOut",
+              }}
+            />
+
+            <p className="relative font-mono text-xs text-champagne">
+              {account.bank}
+            </p>
+            <p className="relative mt-3 font-mono text-2xl tracking-wider text-silver">
+              {formatAccountNumber(account.accountNumber)}
+            </p>
+            <p className="relative mt-2 text-sm text-steel">
+              a.n. {account.accountName}
+            </p>
+            <button
+              type="button"
+              onClick={() => copy(account.accountNumber)}
+              className="btn-champagne-outline relative mt-6"
+            >
+              {copied === account.accountNumber ? (
+                <>
+                  <Check className="h-4 w-4" /> Tersalin
+                </>
+              ) : (
+                <>
+                  <Copy className="h-4 w-4" /> Salin Nomor
+                </>
+              )}
+            </button>
+          </motion.div>
         ))}
       </div>
     </section>

@@ -1,73 +1,73 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/config";
-import { fadeUp } from "@/lib/motion";
+import { wedding } from "@/data/wedding";
+import { DialHeading } from "@/components/horology";
+import { GalleryLightbox } from "@/components/ui/gallery-lightbox";
 
-interface PhotoPlaceholderProps {
-  label: string;
-  aspect: string;
-  delay: number;
-}
-
-function PhotoPlaceholder({ label, aspect, delay }: PhotoPlaceholderProps) {
-  const heightClass = aspect === "tall" ? "h-80" : "h-56";
+export function Gallery() {
+  const images = wedding.gallery;
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   return (
-    <motion.div
-      {...fadeUp(delay)}
-      whileHover={{ scale: 1.03 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className={`border-[0.5px] border-midnight-accent/35 bg-midnight-surface ${heightClass} flex items-center justify-center relative overflow-hidden cursor-pointer`}
+    <section
+      id="gallery"
+      className="overflow-hidden bg-midnight px-6 py-20 md:py-28"
     >
-      <div className="absolute inset-0 bg-linear-to-br from-midnight-accent/5 to-transparent pointer-events-none" />
+      <DialHeading
+        mark="GALERI"
+        title="Potret Waktu"
+        subtitle="Lima momen pilihan menjelang hari pernikahan."
+      />
 
-      <div className="absolute top-2 left-2 w-3 h-3 border-t-[0.5px] border-l-[0.5px] border-midnight-accent/50" />
-      <div className="absolute bottom-2 right-2 w-3 h-3 border-b-[0.5px] border-r-[0.5px] border-midnight-accent/50" />
-
-      <div className="text-center">
-        <div className="w-8 h-8 border-[0.5px] border-midnight-accent/30 rounded-full mx-auto mb-2 flex items-center justify-center">
-          <span className="text-midnight-accent/40 text-[0.7rem]">+</span>
-        </div>
-        <p className="font-manrope text-[0.6rem] tracking-[0.25em] text-midnight-muted/40 uppercase">
-          {label}
-        </p>
+      {/* Grid 5 foto dalam bezel safir */}
+      <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-4 md:grid-cols-6 md:gap-5">
+        {images.map((image, index) => (
+          <motion.button
+            key={image.src}
+            type="button"
+            onClick={() => setSelectedIndex(index)}
+            aria-label={`Lihat ${image.alt}`}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              type: "spring",
+              stiffness: 90,
+              damping: 14,
+              delay: index * 0.08,
+            }}
+            whileHover={{ y: -5, scale: 1.02 }}
+            className={`sapphire-bezel group relative cursor-zoom-in overflow-hidden border border-champagne/30 bg-navy p-1.5 shadow-xl ${
+              index < 2
+                ? "col-span-2 aspect-[4/3] md:col-span-3"
+                : index === 4
+                  ? "col-span-2 aspect-[16/10] md:col-span-2 md:aspect-[4/5]"
+                  : "aspect-[4/5] md:col-span-2"
+            }`}
+          >
+            <div className="sapphire-bezel relative h-full w-full overflow-hidden">
+              <img
+                src={image.src}
+                alt={image.alt}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <span className="absolute right-2.5 bottom-2.5 bg-midnight/80 px-2 py-0.5 font-mono text-[10px] text-champagne">
+                0{index + 1}
+              </span>
+            </div>
+          </motion.button>
+        ))}
       </div>
-    </motion.div>
-  );
-}
 
-export default function Gallery() {
-  return (
-    <section className="py-28 px-8 max-w-225 mx-auto border-b border-midnight-accent/12 bg-midnight-background">
-      <motion.div {...fadeUp(0)} className="text-center mb-16">
-        <p className="font-manrope text-[0.65rem] tracking-[0.4em] text-midnight-muted uppercase mb-4">
-          {siteConfig.content.gallery.subtitle}
-        </p>
-        <h2 className="font-cinzel text-[clamp(1.6rem,4vw,2.4rem)] text-midnight-primary tracking-widest">
-          {siteConfig.content.gallery.title}
-        </h2>
-      </motion.div>
-
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        <div className="row-span-2">
-          <PhotoPlaceholder label="Foto 1" aspect="tall" delay={0.05} />
-        </div>
-        <PhotoPlaceholder label="Foto 2" aspect="square" delay={0.1} />
-        <PhotoPlaceholder label="Foto 3" aspect="square" delay={0.15} />
-
-        <div className="md:col-start-2">
-          <PhotoPlaceholder label="Foto 4" aspect="square" delay={0.2} />
-        </div>
-        <PhotoPlaceholder label="Foto 5" aspect="square" delay={0.25} />
-      </div>
-
-      <motion.p
-        {...fadeUp(0.4)}
-        className="text-center mt-8 font-manrope text-[0.65rem] tracking-[0.2em] text-midnight-muted/50 uppercase"
-      >
-        {siteConfig.content.gallery.placeholderHelper}
-      </motion.p>
+      <GalleryLightbox
+        images={images}
+        index={selectedIndex}
+        onClose={() => setSelectedIndex(null)}
+        onNavigate={setSelectedIndex}
+      />
     </section>
   );
 }

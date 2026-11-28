@@ -1,32 +1,45 @@
-import type { Metadata } from "next";
-import { Cinzel, Manrope } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Albert_Sans, Azeret_Mono, Spectral } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { Toaster } from "sonner";
-import { siteConfig } from "@/data/config";
+import { wedding } from "@/data/wedding";
 
-const cinzel = Cinzel({
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
+const spectral = Spectral({
   subsets: ["latin"],
-  variable: "--font-cinzel",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-spectral",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const manrope = Manrope({
+const albert = Albert_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
+  variable: "--font-albert",
   display: "swap",
-  weight: ["300", "400", "500", "600"],
+});
+
+const azeret = Azeret_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-azeret",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.meta.title,
-  description: siteConfig.meta.description,
+  title: wedding.meta.title,
+  description: wedding.meta.description,
+  metadataBase: new URL(siteUrl),
+  icons: { icon: "/chozy.svg" },
   openGraph: {
-    title: siteConfig.meta.title,
-    description: siteConfig.meta.ogDescription,
+    title: wedding.meta.title,
+    description: wedding.meta.description,
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b101b",
 };
 
 export default function RootLayout({
@@ -35,17 +48,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-full flex flex-col antialiased bg-midnight-background selection:bg-midnight-accent/30 selection:text-midnight-primary",
-          cinzel.variable,
-          manrope.variable,
-        )}
-      >
-        {children}
-        <Toaster richColors position="top-right" />
-      </body>
+    <html
+      lang="id"
+      className={`${spectral.variable} ${albert.variable} ${azeret.variable} antialiased`}
+    >
+      <body className="overflow-x-hidden">{children}</body>
     </html>
   );
 }

@@ -1,103 +1,132 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/config";
-import { fadeUpCustom } from "@/lib/motion";
+import { CalendarPlus } from "lucide-react";
+import { wedding } from "@/data/wedding";
+import { getGoogleCalendarUrl } from "@/lib/calendar";
+import { EscapementGear, Reveal, WatchDialRing } from "@/components/horology";
 
-const fadeUp = (delay = 0) => fadeUpCustom(delay, 40, "0px", 1.1);
+const { groom, bride } = wedding.couple;
+const coupleName = `${groom.nickname} & ${bride.nickname}`;
 
-export default function Hero() {
+function getTimeLeft(iso: string) {
+  const diff = Math.max(0, new Date(iso).getTime() - Date.now());
+  return {
+    Hari: Math.floor(diff / 86_400_000),
+    Jam: Math.floor((diff / 3_600_000) % 24),
+    Menit: Math.floor((diff / 60_000) % 60),
+    Detik: Math.floor((diff / 1000) % 60),
+  };
+}
+
+/** Roda angka mekanis yang menggulir ke angka tujuan */
+function DrumDigit({ digit }: { digit: number }) {
   return (
-    <section className="relative min-h-svh flex flex-col items-center justify-center px-8 py-16 text-center overflow-hidden border-b border-midnight-border/15 bg-midnight-background">
-      {/* Corner fine lines — Decorative */}
-      <div className="absolute top-8 left-8 w-15 h-15 border-t border-l border-midnight-accent/40" />
-      <div className="absolute top-8 right-8 w-15 h-15 border-t border-r border-midnight-accent/40" />
-      <div className="absolute bottom-8 left-8 w-15 h-15 border-b border-l border-midnight-accent/40" />
-      <div className="absolute bottom-8 right-8 w-15 h-15 border-b border-r border-midnight-accent/40" />
-
-      {/* Diamond frame with initials */}
-      <motion.div {...fadeUp(0.1)} className="mb-12">
-        <div className="relative w-30 h-30 flex items-center justify-center mx-auto">
-          {/* Outer diamond */}
-          <div className="absolute inset-0 border border-midnight-accent/50 rotate-45" />
-          {/* Inner diamond */}
-          <div className="absolute inset-4 border border-midnight-accent/25 rotate-45" />
-          {/* Initials */}
-          <span className="font-cinzel text-[1.8rem] text-midnight-accent z-10 tracking-wider">
-            {siteConfig.couple.initials}
+    <span className="relative inline-block h-[1.1em] w-[0.65em] overflow-hidden">
+      <motion.span
+        className="absolute inset-x-0 top-0 flex flex-col"
+        animate={{ y: `${-digit * 1.1}em` }}
+        transition={{ type: "spring", stiffness: 90, damping: 18 }}
+      >
+        {Array.from({ length: 10 }, (_, n) => (
+          <span key={n} className="block h-[1.1em] leading-[1.1em]">
+            {n}
           </span>
+        ))}
+      </motion.span>
+    </span>
+  );
+}
+
+function Chronograph() {
+  const [timeLeft, setTimeLeft] = useState<ReturnType<
+    typeof getTimeLeft
+  > | null>(null);
+
+  useEffect(() => {
+    const tick = () => setTimeLeft(getTimeLeft(wedding.date.iso));
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, 1000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
+  }, []);
+
+  const units = timeLeft ?? { Hari: 0, Jam: 0, Menit: 0, Detik: 0 };
+
+  return (
+    <div className="mx-auto grid max-w-md grid-cols-4 gap-2.5 sm:gap-4">
+      {Object.entries(units).map(([label, value]) => {
+        const digits = String(value)
+          .padStart(label === "Hari" ? 3 : 2, "0")
+          .split("")
+          .map(Number);
+        return (
+          <div key={label} className="dial-plate px-2 py-3 text-center">
+            <span className="inline-flex font-mono text-xl text-champagne sm:text-2xl">
+              {digits.map((d, i) => (
+                <DrumDigit key={i} digit={d} />
+              ))}
+            </span>
+            <span className="mt-1 block font-mono text-[10px] uppercase text-steel">
+              {label}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function Hero() {
+  return (
+    <section
+      id="home"
+      className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden bg-midnight px-5 py-20 text-center"
+    >
+      <WatchDialRing className="pointer-events-none absolute h-[580px] w-[580px] text-champagne/12 md:h-[780px] md:w-[780px]" />
+
+      <Reveal className="relative z-10 w-full max-w-2xl">
+        {/* Potret dalam cincin dial jam berputar */}
+        <div className="relative mx-auto flex h-64 w-64 items-center justify-center md:h-72 md:w-72">
+          <EscapementGear className="absolute inset-0 h-full w-full text-champagne/40" />
+          <div className="h-52 w-52 overflow-hidden rounded-full border border-champagne/50 bg-navy p-1.5 md:h-60 md:w-60">
+            <img
+              src={wedding.media.cover}
+              alt={coupleName}
+              className="h-full w-full rounded-full object-cover object-top"
+            />
+          </div>
         </div>
-      </motion.div>
 
-      {/* Subtitle */}
-      <motion.p
-        {...fadeUp(0.25)}
-        className="font-manrope text-[0.68rem] tracking-[0.35em] text-midnight-muted uppercase"
-      >
-        {siteConfig.content.hero.label}
-      </motion.p>
-
-      {/* Bride & Groom names */}
-      <div className="mt-4 space-y-2">
-        <motion.h2
-          {...fadeUp(0.4)}
-          className="font-cinzel text-[clamp(2.5rem,8vw,5rem)] text-midnight-primary tracking-wider leading-[1.15]"
-        >
-          {siteConfig.couple.groom.name}
-        </motion.h2>
-
-        <motion.p
-          {...fadeUp(0.5)}
-          className="font-manrope text-[0.65rem] tracking-[0.5em] text-midnight-accent/70 uppercase"
-        >
-          &amp;
-        </motion.p>
-
-        <motion.h2
-          {...fadeUp(0.6)}
-          className="font-cinzel text-[clamp(2.5rem,8vw,5rem)] text-midnight-primary tracking-wider leading-[1.15]"
-        >
-          {siteConfig.couple.bride.name}
-        </motion.h2>
-      </div>
-
-      {/* Date */}
-      <motion.div
-        {...fadeUp(0.75)}
-        className="mt-12 flex flex-col items-center gap-4"
-      >
-        <div className="w-10 h-[0.5px] bg-midnight-accent/50" />
-        <p className="font-manrope text-[0.72rem] tracking-[0.25em] text-midnight-muted uppercase">
-          {siteConfig.event.displayDate}
+        <p className="mt-8 font-mono text-xs tracking-[0.26em] text-champagne">
+          THE WEDDING OF
         </p>
-        <div className="w-10 h-[0.5px] bg-midnight-accent/50" />
-      </motion.div>
+        <h1 className="mt-3 font-display text-5xl font-normal text-silver md:text-7xl">
+          {groom.nickname}
+          <span className="mx-3 text-champagne italic">&amp;</span>
+          {bride.nickname}
+        </h1>
+        <p className="mt-4 text-sm text-steel md:text-base">
+          {wedding.date.display} · {wedding.location}
+        </p>
 
-      {/* Location tagline */}
-      <motion.p
-        {...fadeUp(0.9)}
-        className="mt-8 font-manrope text-[0.75rem] text-midnight-muted tracking-widest italic"
-      >
-        {siteConfig.event.location}
-      </motion.p>
+        <div className="mt-9">
+          <Chronograph />
+        </div>
 
-      {/* Animated scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: [0, 1, 0] }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          delay: 1.5,
-          ease: "easeInOut",
-        }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
-      >
-        <div className="w-px h-9 bg-linear-to-b from-midnight-accent/50 to-transparent" />
-        <span className="font-manrope text-[0.48rem] tracking-[0.35em] text-midnight-muted uppercase">
-          {siteConfig.content.hero.scrollHint}
-        </span>
-      </motion.div>
+        <a
+          href={getGoogleCalendarUrl(wedding.events[0], coupleName)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-champagne-outline mt-8"
+        >
+          <CalendarPlus className="h-4 w-4" />
+          Simpan di Kalender
+        </a>
+      </Reveal>
     </section>
   );
 }

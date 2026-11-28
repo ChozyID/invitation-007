@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Wedding Invitation Template 007
 
-## Getting Started
+Template undangan pernikahan digital Chozy ID. Gunakan **Use this template** di GitHub untuk membuat repo klien.
 
-First, run the development server:
+| | |
+|---|---|
+| Tema | Horologi Tengah Malam — slate gelap, silver cahaya bulan & rose-gold |
+| Stack | Next.js (TypeScript, static export) |
+| RSVP / ucapan | — (tidak ada) |
+| Galeri | Ya (grid 5 foto + lightbox) |
+| Musik latar | Tidak |
+
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+nvm use          # Node 26 (lihat .nvmrc)
+npm ci
+npm run dev      # http://localhost:3000
+npm run build    # hasil statis di ./out
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mengganti data klien
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua teks & data undangan ada di **satu file**: `data/wedding.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Nama tamu dibaca dari URL: `https://domain-klien.com/?invite=Budi+Santoso`.
 
-## Learn More
+## Aset
 
-To learn more about Next.js, take a look at the following resources:
+```
+public/
+├── chozy.svg
+└── images/
+    ├── couple/          # groom.webp, bride.webp, couple.webp
+    └── gallery/         # gallery-1.webp ... gallery-5.webp
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Salin `.env.example` menjadi `.env.local` lalu isi `NEXT_PUBLIC_SITE_URL`.
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Buat repo klien dari template ini.
+2. Ubah `data/wedding.ts` dan ganti aset di `public/`.
+3. Deploy ke Cloudflare Pages / Vercel (`out/`).

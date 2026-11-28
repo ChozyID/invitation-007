@@ -1,107 +1,70 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { siteConfig } from "@/data/config";
-import { fadeUpCustom } from "@/lib/motion";
+import { wedding } from "@/data/wedding";
+import { DialHeading, Reveal, WatchDialRing } from "@/components/horology";
 
-const fadeUp = (delay = 0) => fadeUpCustom(delay, 50, "-80px", 1.1);
-
-interface PersonCardProps {
-  name: string;
-  fullTitle: string;
-  fatherName: string;
-  motherName: string;
-  order: number;
-}
-
-function PersonCard({
-  name,
-  fullTitle,
-  fatherName,
-  motherName,
-  order,
-}: PersonCardProps) {
+function SubDialProfile({
+  person,
+  role,
+  from,
+}: {
+  person: (typeof wedding.couple)["groom"];
+  role: string;
+  from: "left" | "right";
+}) {
   return (
-    <motion.div
-      {...fadeUp(order * 0.2)}
-      className="flex flex-col items-center text-center gap-6 flex-1 min-w-65"
-    >
-      <div className="w-45 h-55 border-[0.5px] border-midnight-accent/50 relative overflow-hidden bg-midnight-surface flex items-center justify-center">
-        <div className="absolute top-1.5 left-1.5 w-4 h-4 border-t-[0.5px] border-l-[0.5px] border-midnight-accent/60" />
-        <div className="absolute top-1.5 right-1.5 w-4 h-4 border-t-[0.5px] border-r-[0.5px] border-midnight-accent/60" />
-        <div className="absolute bottom-1.5 left-1.5 w-4 h-4 border-b-[0.5px] border-l-[0.5px] border-midnight-accent/60" />
-        <div className="absolute bottom-1.5 right-1.5 w-4 h-4 border-b-[0.5px] border-r-[0.5px] border-midnight-accent/60" />
-
-        <div className="text-center">
-          <p className="font-cinzel text-4xl text-midnight-accent/30">
-            {name.charAt(0)}
-          </p>
-          <p className="font-manrope text-[0.6rem] tracking-[0.2em] text-midnight-muted uppercase mt-2">
-            Foto
-          </p>
-        </div>
+    <Reveal from={from} className="dial-plate p-7 text-center md:p-9">
+      <div className="relative mx-auto flex h-56 w-56 items-center justify-center">
+        <WatchDialRing className="absolute inset-0 h-full w-full text-champagne/35" />
+        <motion.div
+          whileHover={{ scale: 1.04 }}
+          className="h-44 w-44 overflow-hidden rounded-full border border-champagne/50 p-1"
+        >
+          <img
+            src={person.photo}
+            alt={person.fullName}
+            className="h-full w-full rounded-full object-cover object-top"
+          />
+        </motion.div>
       </div>
-
-      <div className="flex flex-col gap-2.5">
-        <p className="font-manrope text-[0.65rem] tracking-[0.3em] text-midnight-muted uppercase">
-          {fullTitle}
-        </p>
-        <h3 className="font-cinzel text-[clamp(1.4rem,3vw,1.9rem)] text-midnight-primary tracking-wider leading-tight">
-          {name}
-        </h3>
-
-        <div className="w-7.5 h-[0.5px] bg-midnight-accent/40 mx-auto my-1.5" />
-
-        <p className="font-manrope text-[0.75rem] text-midnight-muted leading-relaxed">
-          {siteConfig.content.couple.childOf}
-          <br />
-          <span className="text-midnight-primary/90">Bapak {fatherName}</span>
-          <br />
-          &amp;{" "}
-          <span className="text-midnight-primary/90">Ibu {motherName}</span>
-        </p>
-      </div>
-    </motion.div>
+      <p className="mt-6 font-mono text-[10px] tracking-[0.26em] text-champagne">
+        {role}
+      </p>
+      <h3 className="mt-2 font-display text-2xl text-silver md:text-3xl">
+        {person.fullName}
+      </h3>
+      <p className="mt-3 text-sm leading-relaxed text-steel">
+        {person.childOrder} dari {person.father} &amp; {person.mother}
+      </p>
+      <a
+        href={`https://instagram.com/${person.instagram.replace("@", "")}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-block font-mono text-xs text-champagne underline-offset-4 hover:underline"
+      >
+        {person.instagram}
+      </a>
+    </Reveal>
   );
 }
 
-export default function CoupleProfile() {
+export function Couple() {
+  const { groom, bride } = wedding.couple;
+
   return (
-    <section className="py-28 px-8 max-w-225 mx-auto border-b border-midnight-accent/12 bg-midnight-background">
-      <motion.div {...fadeUp(0)} className="text-center mb-20">
-        <p className="font-manrope text-[0.65rem] tracking-[0.4em] text-midnight-muted uppercase mb-4">
-          {siteConfig.content.couple.subtitle}
-        </p>
-        <h2 className="font-cinzel text-[clamp(1.6rem,4vw,2.4rem)] text-midnight-primary tracking-widest">
-          {siteConfig.content.couple.title}
-        </h2>
-      </motion.div>
-
-      <div className="flex flex-wrap justify-center items-start gap-12">
-        <PersonCard
-          name={siteConfig.couple.groom.fullName}
-          fullTitle={siteConfig.couple.groom.title}
-          fatherName={siteConfig.couple.groom.fatherName}
-          motherName={siteConfig.couple.groom.motherName}
-          order={0}
-        />
-
-        <motion.div
-          {...fadeUp(0.3)}
-          className="flex items-center pt-20 shrink-0"
-        >
-          <span className="font-cinzel text-4xl text-midnight-accent/50">
-            {siteConfig.couple.joinWord}
-          </span>
-        </motion.div>
-
-        <PersonCard
-          name={siteConfig.couple.bride.fullName}
-          fullTitle={siteConfig.couple.bride.title}
-          fatherName={siteConfig.couple.bride.fatherName}
-          motherName={siteConfig.couple.bride.motherName}
-          order={2}
-        />
+    <section
+      id="couple"
+      className="overflow-hidden bg-midnight px-6 py-20 md:py-28"
+    >
+      <DialHeading
+        mark="MEMPELAI"
+        title="Dua Jiwa"
+        subtitle="Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:"
+      />
+      <div className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-8 md:grid-cols-2">
+        <SubDialProfile person={groom} role="MEMPELAI PRIA" from="left" />
+        <SubDialProfile person={bride} role="MEMPELAI WANITA" from="right" />
       </div>
     </section>
   );

@@ -1,58 +1,38 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import WelcomeCover from "@/components/sections/welcome";
-import Hero from "@/components/sections/hero";
-import SectionDivider from "@/components/section-divider";
-import CoupleProfile from "@/components/sections/couple";
-import EventDetails from "@/components/sections/event";
-import Gallery from "@/components/sections/gallery";
-import WeddingGift from "@/components/sections/gift";
-import Footer from "@/components/sections/footer";
-import { siteConfig } from "@/data/config";
+import { MotionConfig } from "framer-motion";
+import { Closing } from "@/components/sections/closing";
+import { Couple } from "@/components/sections/couple";
+import { Cover } from "@/components/sections/cover";
+import { Events } from "@/components/sections/events";
+import { Gallery } from "@/components/sections/gallery";
+import { Gift } from "@/components/sections/gift";
+import { Hero } from "@/components/sections/hero";
+import { Verse } from "@/components/sections/verse";
 
 export default function Home() {
-  const [isOpened, setIsOpened] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      history.scrollRestoration = "manual";
-      window.scrollTo(0, 0);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!isOpened) {
-      document.body.classList.add("scroll-locked");
-    } else {
-      document.body.classList.remove("scroll-locked");
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+    document.body.style.overflow = isOpen ? "" : "hidden";
     return () => {
-      document.body.classList.remove("scroll-locked");
+      document.body.style.overflow = "";
     };
-  }, [isOpened]);
-
-  const handleOpen = () => setIsOpened(true);
+  }, [isOpen]);
 
   return (
-    <main className="bg-background text-primary font-manrope">
-      <AnimatePresence>
-        {!isOpened && <WelcomeCover onOpen={handleOpen} />}
-      </AnimatePresence>
-
-      <Hero />
-      <SectionDivider label={siteConfig.content.sectionLabels.couple} />
-      <CoupleProfile />
-      <SectionDivider label={siteConfig.content.sectionLabels.event} />
-      <EventDetails />
-      <SectionDivider label={siteConfig.content.sectionLabels.gallery} />
-      <Gallery />
-      <SectionDivider label={siteConfig.content.sectionLabels.gift} />
-      <WeddingGift />
-      <SectionDivider />
-      <Footer />
-    </main>
+    <MotionConfig reducedMotion="user">
+      <Cover isOpen={isOpen} onOpen={() => setIsOpen(true)} />
+      <main>
+        <Hero />
+        <Verse />
+        <Couple />
+        <Events />
+        <Gallery />
+        <Gift />
+      </main>
+      <Closing />
+    </MotionConfig>
   );
 }
