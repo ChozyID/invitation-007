@@ -2,12 +2,15 @@
 
 import { motion } from "framer-motion";
 import { wedding } from "@/data/wedding";
+import { useGuestName } from "@/lib/use-guest-name";
 
 interface WelcomeProps {
   onOpen: () => void;
 }
 
 export default function WelcomeCover({ onOpen }: WelcomeProps) {
+  const guestName = useGuestName();
+
   return (
     <motion.div
       key="welcome-cover"
@@ -46,11 +49,26 @@ export default function WelcomeCover({ onOpen }: WelcomeProps) {
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.2, delay: 1.2, ease: "easeOut" }}
-        className="font-cinzel text-[clamp(2rem,6vw,3.5rem)] text-midnight-primary tracking-wider leading-none mb-12"
+        className="font-cinzel text-[clamp(2rem,6vw,3.5rem)] text-midnight-primary tracking-wider leading-none mb-10"
       >
         {wedding.couple.groom.nickname} {wedding.content.couple.joinWord}{" "}
         {wedding.couple.bride.nickname}
       </motion.h1>
+
+      {/* Nama tamu */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1.35 }}
+        className="mb-12"
+      >
+        <p className="font-manrope text-[0.65rem] tracking-[0.3em] text-midnight-muted uppercase">
+          {wedding.content.welcome.greeting}
+        </p>
+        <p className="mt-3 font-cinzel text-lg text-midnight-primary tracking-wider">
+          {guestName}
+        </p>
+      </motion.div>
 
       {/* Open Invitation Button */}
       <motion.button

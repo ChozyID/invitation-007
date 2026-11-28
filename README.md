@@ -24,6 +24,8 @@ Semua teks & data undangan (nama, orang tua, tanggal, acara, lokasi, rekening, g
 
 Data mockup sama di semua template (Pria & Wanita, Sabtu 12 Juni 2027, Masjid Agung Jawa Tengah, Semarang), jadi isi file ini bisa disalin antar template.
 
+- Nama tamu dibaca dari URL: `https://domain-klien.com/?invite=Budi+Santoso`. Tanpa parameter, tampil default `guest.fallbackName` ("Bapak/Ibu/Saudara/i").
+
 ## Aset
 
 Semua aset ada di `public/` dan dirujuk dari file data:

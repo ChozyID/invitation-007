@@ -86,12 +86,15 @@ export const wedding = {
     ],
   },
 
+  // Nama tamu dibaca dari URL: /?invite=Budi+Santoso
+  guest: {
+    fallbackName: "Bapak/Ibu/Saudara/i",
+  },
+
   // Teks tampilan khusus template ini
   content: {
     welcome: {
       greeting: "Kepada Yth.",
-      guestPrefix: "Bapak / Ibu / Saudara/i",
-      placeholderGuest: "Nama Tamu Undangan",
       label: "The Wedding Of",
       buttonText: "Buka Undangan",
       scrollHint: "Sentuh untuk membuka",
