@@ -56,11 +56,12 @@ const baca = (f) => {
   return isi.get(f);
 };
 const baris = (teks, idx) => teks.slice(0, idx).split("\n").length;
+// Penanda "keamanan-ok: <alasan>" berlaku di baris itu atau sampai 3 baris di atasnya.
 const diizinkanBaris = (teks, idx) => {
-  const awal = teks.lastIndexOf("\n", idx - 1);
-  const awalSebelum = teks.lastIndexOf("\n", awal - 1);
+  let awal = idx;
+  for (let i = 0; i < 4 && awal > 0; i++) awal = teks.lastIndexOf("\n", awal - 1);
   const akhir = teks.indexOf("\n", idx);
-  return teks.slice(awalSebelum + 1, akhir === -1 ? undefined : akhir).includes("keamanan-ok:");
+  return teks.slice(awal + 1, akhir === -1 ? undefined : akhir).includes("keamanan-ok:");
 };
 
 const hasil = [];
@@ -71,21 +72,25 @@ if (!existsSync("package.json")) catat("Kerentanan dependency", [], ["tidak ada 
 else if (args.includes("--tanpa-audit")) catat("Kerentanan dependency", [], ["dilewati (--tanpa-audit)"]);
 else if (!existsSync("package-lock.json")) catat("Kerentanan dependency", ["package-lock.json tidak ada (lockfile wajib di-commit)"]);
 else {
-  const r = spawnSync("npm", ["audit", "--omit=dev", "--json"], { encoding: "utf8", shell: process.platform === "win32" });
-  let v;
-  try {
-    v = JSON.parse(r.stdout).metadata?.vulnerabilities;
-  } catch {
-    v = undefined;
-  }
-  if (!v) catat("Kerentanan dependency", [`npm audit gagal dijalankan: ${(r.stderr || r.stdout).trim().split("\n")[0]}`]);
+  const audit = (ekstra) => {
+    const r = spawnSync("npm", ["audit", "--package-lock-only", "--json", ...ekstra], { encoding: "utf8", shell: process.platform === "win32" });
+    try {
+      return { v: JSON.parse(r.stdout).metadata?.vulnerabilities };
+    } catch {
+      return { galat: (r.stderr || r.stdout).trim().split("\n")[0] };
+    }
+  };
+  const situs = audit(["--omit=dev"]);
+  const semua = audit([]);
+  if (!situs.v || !semua.v) catat("Kerentanan dependency", [`npm audit gagal dijalankan: ${situs.galat ?? semua.galat}`]);
   else {
-    const berat = (v.high ?? 0) + (v.critical ?? 0);
-    catat(
-      "Kerentanan dependency",
-      berat ? [`${v.critical ?? 0} critical, ${v.high ?? 0} high (jalankan npm audit)`] : [],
-      v.moderate ? [`${v.moderate} moderate: tangani ≤ 7 hari`] : [],
-    );
+    const berat = (v) => (v.high ?? 0) + (v.critical ?? 0);
+    const gagal = [];
+    if (berat(situs.v)) gagal.push(`dependency situs/aplikasi: ${situs.v.critical ?? 0} critical, ${situs.v.high ?? 0} high (jalankan npm audit)`);
+    const dev = berat(semua.v) - berat(situs.v);
+    if (dev > 0) gagal.push(`dependency pengembangan: ${dev} high/critical (jalankan npm audit fix)`);
+    const ringan = (semua.v.moderate ?? 0) + (semua.v.low ?? 0);
+    catat("Kerentanan dependency", gagal, ringan ? [`${ringan} moderate/low: tangani ≤ 7 hari`] : []);
   }
 }
 
