@@ -44,4 +44,4 @@ Salin `.env.example` menjadi `.env.local` lalu isi `NEXT_PUBLIC_SITE_URL`.
 
 1. Buat repo klien dari template ini.
 2. Ubah `data/wedding.ts` dan ganti aset di `public/`.
-3. Deploy ke Cloudflare Pages / Vercel (`out/`).
+3. Deploy ke Cloudflare Pages (`out/`). Hubungkan subdomain `<nama-pasangan>.chozy.id` (domain sendiri = tambahan berbayar).
