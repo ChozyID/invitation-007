@@ -1,0 +1,20 @@
+{
+  "asal_diizinkan": [],
+  "larang": [
+    {
+      "pola": "supabase\\.from\\(",
+      "kecuali": ["lib/supabase"],
+      "pesan": "akses tabel langsung dilarang; pakai ambilUcapan/kirimUcapan/kirimRsvp dari lib/supabase (STANDAR-TEMPLATE bagian 7)"
+    },
+    {
+      "pola": "createClient\\(",
+      "kecuali": ["lib/supabase"],
+      "pesan": "klien Supabase hanya dibuat di lib/supabase"
+    },
+    {
+      "pola": "(SECRET|SERVICE_ROLE)[A-Z_]*",
+      "kecuali": [],
+      "pesan": "template tidak boleh memakai kunci rahasia Supabase; hanya publishable key"
+    }
+  ]
+}
