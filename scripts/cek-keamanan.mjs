@@ -35,7 +35,8 @@ function daftarBerkas() {
       for (const n of readdirSync(d)) {
         if (["node_modules", ".git", ".next", ...folderBuild].includes(n)) continue;
         const p = path.join(d, n);
-        statSync(p).isDirectory() ? jalan(p) : semua.push(p.split(path.sep).join("/"));
+        if (statSync(p).isDirectory()) jalan(p);
+        else semua.push(p.split(path.sep).join("/"));
       }
     };
     jalan(".");
@@ -103,7 +104,8 @@ const POLA_RAHASIA = [
   ["Stripe live key", /\b[sr]k_live_[0-9a-zA-Z]{20,}/],
   ["token GitHub", /\bgh[pousr]_[A-Za-z0-9]{36,}\b|github_pat_[A-Za-z0-9_]{40,}/],
   ["token Slack", /\bxox[baprs]-[A-Za-z0-9-]{10,}/],
-  ["URL database dengan sandi", /postgres(?:ql)?:\/\/[^:\s/]+:[^@\s]{6,}@(?!localhost|127\.0\.0\.1|db\b|postgres\b|chozy-db\b)[^\s'"]+/],
+  // Sandi berupa variabel/isian/pola ($sandi, ${SANDI}, <sandi>, {sandi}, [^@]*) bukan rahasia.
+  ["URL database dengan sandi", /postgres(?:ql)?:\/\/[^:\s/[$]+:(?![$<{[\\(])[^@\s]{6,}@(?!localhost|127\.0\.0\.1|db\b|postgres\b|chozy-db\b)[^\s'"]+/],
   ["kunci Resend", /\bre_[A-Za-z0-9]{8}_[A-Za-z0-9]{20,}/],
 ];
 {
